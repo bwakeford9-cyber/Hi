@@ -1,0 +1,58 @@
+# Dependencies
+**/node_modules/
+**/.pnp
+**/.pnp.js
+
+# Build outputs
+**/dist/
+**/build/
+**/.next/
+**/.vite/
+**/coverage/
+**/.cache/
+**/.turbo/
+
+# Test artefacts
+**/cypress/videos/
+**/cypress/screenshots/
+**/.nyc_output/
+
+# Prisma local dev data
+**/prisma/*.db
+**/prisma/*.db-journal
+**/prisma/*.db-wal
+**/prisma/*.db-shm
+**/prisma/test.db*
+**/prisma/dev.db*
+
+# Environment files (secrets — NEVER commit)
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.production.local
+# Example files are safe; explicit allow:
+!**/.env.example
+
+# Logs
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+**/lerna-debug.log*
+
+# OS / editor
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# TypeScript
+**/*.tsbuildinfo
+
+# Misc
+**/.eslintcache
+**/.stylelintcache

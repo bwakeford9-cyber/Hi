@@ -1,0 +1,73 @@
+# Spin up all backend services locally with one command:
+#   docker compose up --build
+#
+# Frontends are not included — they're SPAs that should be served from
+# Vercel/Netlify in production, or from `npm run dev` locally. Use the
+# *-VITE_API_URL or proxy settings to point them at these containers.
+
+services:
+  todo-api:
+    build:
+      context: ./todo-app/server
+      dockerfile: Dockerfile
+    image: todo-api:dev
+    container_name: todo-api
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: file:/data/prod.db
+      JWT_SECRET: dev-only-not-for-production
+      CORS_ORIGIN: http://localhost:5173
+    ports:
+      - "4000:4000"
+    volumes:
+      - todo_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  blog-api:
+    build:
+      context: ./blog-api
+      dockerfile: Dockerfile
+    image: blog-api:dev
+    container_name: blog-api
+    environment:
+      NODE_ENV: production
+      PORT: 4001
+      DATABASE_URL: file:/data/prod.db
+      JWT_SECRET: dev-only-not-for-production
+    ports:
+      - "4001:4001"
+    volumes:
+      - blog_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4001/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Optional Postgres (commented out). Uncomment + edit the schema.prisma
+  # `provider` to "postgresql" and update DATABASE_URL above to use it.
+  #
+  # postgres:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: app
+  #     POSTGRES_PASSWORD: app
+  #     POSTGRES_DB: app
+  #   ports: ["5432:5432"]
+  #   volumes:
+  #     - pg_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U app"]
+  #     interval: 10s
+
+volumes:
+  todo_data:
+  blog_data:
+  # pg_data:

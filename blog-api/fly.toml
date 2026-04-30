@@ -1,0 +1,35 @@
+# Fly.io deployment template for blog-api.
+# Run `fly launch --no-deploy` to set up, then `fly deploy`.
+# A volume must be created first for SQLite persistence:
+#   fly volumes create blog_data --region <your-region> --size 1
+app = "blog-api"            # change to a unique name
+primary_region = "iad"      # change to your nearest region
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "4001"
+  DATABASE_URL = "file:/data/prod.db"
+
+[[mounts]]
+  source = "blog_data"
+  destination = "/data"
+
+[[services]]
+  internal_port = 4001
+  protocol = "tcp"
+
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+  [[services.http_checks]]
+    interval = "30s"
+    timeout = "5s"
+    method = "get"
+    path = "/api/health"

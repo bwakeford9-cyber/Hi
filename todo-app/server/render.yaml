@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: todo-app-api
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: DATABASE_URL
+        # SQLite on Render's persistent disk (free tier supports 1GB).
+        # For production, replace with a Postgres URL from a managed
+        # provider (Neon, Supabase, Render Postgres) and change the
+        # `provider` in prisma/schema.prisma to "postgresql".
+        value: file:/data/prod.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false # set in the Render dashboard to your Vercel domain
+
+    # Persistent disk so the SQLite file survives redeploys.
+    disk:
+      name: todo-data
+      mountPath: /data
+      sizeGB: 1

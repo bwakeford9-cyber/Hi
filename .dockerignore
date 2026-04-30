@@ -1,0 +1,14 @@
+# Top-level ignore — protects accidental builds from this directory.
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+.git
+.github
+.DS_Store
+**/prisma/dev.db
+**/prisma/dev.db-journal
+**/prisma/test.db*

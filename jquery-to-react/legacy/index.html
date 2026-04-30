@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Legacy Dashboard (jQuery)</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Sales Dashboard</h1>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search products…" />
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat" data-stat="total"><span class="label">Total</span><span class="value">0</span></div>
+      <div class="stat" data-stat="revenue"><span class="label">Revenue</span><span class="value">$0</span></div>
+      <div class="stat" data-stat="bestseller"><span class="label">Top product</span><span class="value">—</span></div>
+    </section>
+
+    <section class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="apparel">Apparel</button>
+      <button class="filter" data-filter="audio">Audio</button>
+      <button class="filter" data-filter="home">Home</button>
+    </section>
+
+    <ul id="product-list" class="products"></ul>
+
+    <p id="empty" class="empty" hidden>No products match your filters.</p>
+  </body>
+</html>
